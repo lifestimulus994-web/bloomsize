@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Check, Close, Lock } from "./Icons";
 import usePresence from "./usePresence";
 import { PLANS, PROGRAMS } from "../lib/data";
+import CardLogos from "./CardLogos";
 
 export default function Checkout({ open, planId, programId, onClose }) {
   const { mounted, shown } = usePresence(open, 380);
@@ -114,6 +115,7 @@ export default function Checkout({ open, planId, programId, onClose }) {
           </button>
           <p className="secure"><Lock /> გადახდა გაიხსნება Flitt-ის დაცულ გვერდზე — ბარათის მონაცემები ჩვენ არ გვაქვს</p>
           <p className="secure">ბარათი, Apple Pay და Google Pay ხელმისაწვდომია გადახდის გვერდზე.</p>
+          <CardLogos />
         </form>
       </div>
     </div>

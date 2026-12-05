@@ -1,4 +1,5 @@
 "use client";
+import CardLogos from "./CardLogos";
 import { useState } from "react";
 import Reveal from "./Reveal";
 import { Arrow, Send } from "./Icons";
@@ -51,6 +52,7 @@ export default function Footer() {
             <a href="mailto:info@bloomsize.co">info@bloomsize.co</a> · <a href="tel:+995557633356">+995 557 63 33 56</a>
           </span>
           <span>გადახდის პროვაიდერი: Flitt (Tpay LLC, ს/კ 402291220)</span>
+          <CardLogos />
         </div>
         <div className="ftr-bot">
           <span>© 2026 Bloomsize. ყველა უფლება დაცულია.</span>
