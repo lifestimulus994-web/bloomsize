@@ -1,12 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Close } from "./Icons";
+import { Arrow, Close } from "./Icons";
 import usePresence from "./usePresence";
 import { PROGRAMS } from "../lib/data";
 
 const k = (id, field) => `prog:${id}:${field}`;
 
-export default function ProgramPicker({ open, onClose, onPay }) {
+export default function ProgramPicker({ open, onClose, onPay, onBack }) {
   const { mounted, shown } = usePresence(open);
   const [picked, setPicked] = useState(null);
 
@@ -29,6 +29,7 @@ export default function ProgramPicker({ open, onClose, onPay }) {
   return (
     <div className={`ov${shown ? " on" : ""}`} data-lenis-prevent onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="picker prog-picker" role="dialog" aria-modal="true" data-lenis-prevent aria-label="აირჩიე პროგრამა">
+        {onBack && <button className="m-back" aria-label="უკან" title="უკან" onClick={onBack}><Arrow /></button>}
         <button className="m-close" aria-label="დახურვა" onClick={onClose}><Close /></button>
         <div className="picker-head">
           <h3 data-bz-key="prog:head">რომელი პროგრამა შეგეფერება?</h3>

@@ -37,6 +37,20 @@ export default function Providers({ children }) {
     setPlan("food");
   }, []);
 
+  // Back steps one screen up the chooser: checkout → program picker (food) or
+  // plan picker (Private); program picker → plan picker. The current modal
+  // fades out first, same timing as going forward.
+  const backFromCheckout = useCallback(() => {
+    const was = plan;
+    setPlan(null);
+    setTimeout(() => (was === "food" ? setProgPicking(true) : setPicking(true)), 160);
+  }, [plan]);
+
+  const backFromPrograms = useCallback(() => {
+    setProgPicking(false);
+    setTimeout(() => setPicking(true), 160);
+  }, []);
+
   const openCheckout = useCallback((id) => {
     setPicking(false); setProgPicking(false);
     // let the chooser fade out first, then slide checkout in
@@ -47,8 +61,8 @@ export default function Providers({ children }) {
     <Ctx.Provider value={{ openCheckout, openPlans: () => setPicking(true), choosePlan, toast }}>
       {children}
       <PlanPicker open={picking} onClose={closePicker} onPick={choosePlan} />
-      <ProgramPicker open={progPicking} onClose={closePrograms} onPay={payProgram} />
-      <Checkout open={!!plan} planId={plan} programId={plan === "food" ? program : null} onClose={close} />
+      <ProgramPicker open={progPicking} onClose={closePrograms} onPay={payProgram} onBack={backFromPrograms} />
+      <Checkout open={!!plan} planId={plan} programId={plan === "food" ? program : null} onClose={close} onBack={backFromCheckout} />
       {msg && <div className="toast" role="status" aria-live="polite"><Check /> {msg}</div>}
     </Ctx.Provider>
   );

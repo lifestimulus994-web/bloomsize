@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Check, Close, Lock } from "./Icons";
+import { Arrow, Check, Close, Lock } from "./Icons";
 import usePresence from "./usePresence";
 import { PLANS, PROGRAMS } from "../lib/data";
 import CardLogos from "./CardLogos";
 
-export default function Checkout({ open, planId, programId, onClose }) {
+export default function Checkout({ open, planId, programId, onClose, onBack }) {
   const { mounted, shown } = usePresence(open, 380);
   // Keep the last real choice on screen while the modal fades out.
   const [lastId, setLastId] = useState(planId || "food");
@@ -85,6 +85,7 @@ export default function Checkout({ open, planId, programId, onClose }) {
   return (
     <div className={`ov${shown ? " on" : ""}`} data-lenis-prevent onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="modal" role="dialog" aria-modal="true" data-lenis-prevent aria-label="გადახდა">
+        {onBack && <button className="m-back" aria-label="უკან" title="უკან" onClick={onBack}><Arrow /></button>}
         <button className="m-close" aria-label="დახურვა" onClick={onClose}><Close /></button>
         <aside className="m-sum on-dark">
           <small data-bz-key="checkout:choice">თქვენი არჩევანი</small>
