@@ -616,7 +616,7 @@ h3{font-size:clamp(19px,1.6vw,22px);line-height:1.3;font-weight:500}
   .panel{padding:16px;border-radius:22px;min-height:0;gap:8px}
   .panel p,.gcard li{font-size:11.5px}
   .pn-head{gap:10px;margin-bottom:18px}
-  .pn-head .lead{margin-bottom:12px}
+  .pn-head .lead{margin-bottom:12px;font-size:12px}
   .gcard{padding:14px 16px;border-radius:20px}
   .gcard h4{font-size:15px;margin-bottom:6px}
   .gcard li{padding:3px 0}
