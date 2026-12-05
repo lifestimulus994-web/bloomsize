@@ -36,7 +36,7 @@ export default function ProgramPicker({ open, onClose, onPay }) {
         </div>
         <div className="prog-grid">
           {PROGRAMS.map((pr) => (
-            <div key={pr.id} className={`prog${picked === pr.id ? " picked" : ""}`} role="button" tabIndex={0}
+            <div key={pr.id} data-prog={pr.id} className={`prog${picked === pr.id ? " picked" : ""}`} role="button" tabIndex={0}
               aria-label={`ავირჩიო „${pr.name}“`}
               onClick={() => pick(pr.id)}
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(pr.id); } }}>

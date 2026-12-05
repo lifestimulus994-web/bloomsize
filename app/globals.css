@@ -283,6 +283,12 @@ h3{font-size:clamp(19px,1.6vw,22px);line-height:1.3;font-weight:500}
 
 .prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
 .prog{background:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.4));border:1px solid rgba(255,255,255,.85);border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 40px -30px rgba(34,77,48,.4);cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* admin-set card photos (ფონის ფოტოები → პროგრამის ბარათი); the white wash above keeps text readable */
+.prog[data-prog=boost]{--prog-img:var(--img-prog-boost,none)}
+.prog[data-prog=balance]{--prog-img:var(--img-prog-balance,none)}
+.prog[data-prog=lazy]{--prog-img:var(--img-prog-lazy,none)}
+.prog{position:relative;isolation:isolate}
+.prog::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--prog-img,none) center/cover no-repeat;opacity:.3;pointer-events:none}
 .prog:hover{border-color:rgba(63,114,72,.45)}
 .prog:focus-visible{outline:2px solid var(--forest);outline-offset:3px}
 .prog.on{border-color:rgba(63,114,72,.55);background:linear-gradient(150deg,rgba(214,232,212,.72),rgba(255,255,255,.5));box-shadow:0 26px 48px -28px rgba(34,77,48,.55)}
