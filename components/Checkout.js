@@ -86,7 +86,7 @@ export default function Checkout({ open, planId, programId, onClose }) {
       <div className="modal" role="dialog" aria-modal="true" data-lenis-prevent aria-label="გადახდა">
         <button className="m-close" aria-label="დახურვა" onClick={onClose}><Close /></button>
         <aside className="m-sum on-dark">
-          <small>თქვენი არჩევანი</small>
+          <small data-bz-key="checkout:choice">თქვენი არჩევანი</small>
           <h3 className={plan.geo ? "" : "num"} data-bz-key={pk("name")}>{plan.name}</h3>
           {prog && <small className="m-prog">{`არჩეულია „${prog.name}“`}</small>}
           <div className="m-price">
