@@ -248,7 +248,7 @@ h3{font-size:clamp(19px,1.6vw,22px);line-height:1.3;font-weight:500}
 /* merchant identity block Flitt's Annex 2 requires on every page that sells */
 .ftr-legal{display:flex;flex-direction:column;gap:4px;margin:0 0 18px;font-size:12.8px;line-height:1.6;color:var(--muted)}
 .ftr-legal b{color:var(--ink);font-weight:500}
-.cards{display:flex;gap:8px;align-items:center;margin-top:6px}
+.cards{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
 .card-badge{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 9px;background:#fff;border:1px solid var(--line);border-radius:7px}
 .card-badge svg{display:block;height:18px;width:auto}
 .ftr-legal a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
