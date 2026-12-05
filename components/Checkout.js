@@ -83,18 +83,18 @@ export default function Checkout({ open, planId, programId, onClose, onBack }) {
 
   if (!mounted) return null;
   return (
-    <div className={`ov${shown ? " on" : ""}`} data-lenis-prevent onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className={`ov ov-glass${shown ? " on" : ""}`} data-lenis-prevent onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="modal" role="dialog" aria-modal="true" data-lenis-prevent aria-label="გადახდა">
         {onBack && <button className="m-back" aria-label="უკან" title="უკან" onClick={onBack}><Arrow /></button>}
         <button className="m-close" aria-label="დახურვა" onClick={onClose}><Close /></button>
-        <aside className="m-sum on-dark">
+        <aside className="m-sum">
           <small data-bz-key="checkout:choice">თქვენი არჩევანი</small>
           <h3 className={plan.geo ? "" : "num"} data-bz-key={pk("name")}>{plan.name}</h3>
-          {prog && <small className="m-prog">{`არჩეულია „${prog.name}“`}</small>}
+          {prog && <span className="m-prog">{`არჩეულია „${prog.name}“`}</span>}
           <div className="m-price">
             <span className="num" data-bz-key={pk("price")}>{`${plan.price}₾`}</span>
           </div>
-          <small>ერთჯერადი გადახდა. თანხა ავტომატურად ხელახლა არ ჩამოგეჭრება.</small>
+          <p className="m-note">ერთჯერადი გადახდა. თანხა ავტომატურად ხელახლა არ ჩამოგეჭრება.</p>
           {plan.features.length > 0 && (
             <ul className="ticks">{plan.features.slice(0, 4).map((x, i) => (<li key={x}><Check /> <span data-bz-key={pk(`f:${i}`)}>{x}</span></li>))}</ul>
           )}
@@ -111,8 +111,8 @@ export default function Checkout({ open, planId, programId, onClose, onBack }) {
           </div>
           {err.form && <p className="err form-err" role="alert">{err.form}</p>}
           {termsRow}
-          <button className="btn btn-forest" type="submit" disabled={busy} style={busy ? { opacity: 0.7 } : null}>
-            {busy ? "მუშავდება..." : <>გადაიხადე <span data-bz-key={pk("price")}>{`${plan.price}₾`}</span></>}
+          <button className="btn m-pay" type="submit" disabled={busy} style={busy ? { opacity: 0.7 } : null}>
+            {busy ? "მუშავდება..." : <>გადახდა — <span data-bz-key={pk("price")}>{`${plan.price}₾`}</span> <Arrow /></>}
           </button>
           <p className="secure"><Lock /> გადახდა გაიხსნება Flitt-ის დაცულ გვერდზე — ბარათის მონაცემები ჩვენ არ გვაქვს</p>
           <p className="secure">ბარათი, Apple Pay და Google Pay ხელმისაწვდომია გადახდის გვერდზე.</p>
