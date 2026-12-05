@@ -1,4 +1,5 @@
 import { verify } from "../../../../lib/flitt";
+import { fulfil, fulfilmentReady } from "../../../../lib/fulfil";
 
 // Server-to-server notification from Flitt. It is the only place where a
 // payment counts as paid — the browser redirect that follows can be faked.
@@ -16,8 +17,28 @@ export async function POST(req) {
   const meta = parse(body.merchant_data) || {};
 
   if (body.order_status === "approved") {
-    // TODO: unlock the program for meta.planId / meta.programId and email the
-    // starter material to body.sender_email. Needs the Supabase service role key.
+    const isTest = body.additional_info?.includes('"is_test": true') ?? false;
+    if (fulfilmentReady()) {
+      try {
+        await fulfil({
+          orderId: body.order_id,
+          paymentId: body.payment_id,
+          email: body.sender_email,
+          planId: meta.planId,
+          programId: meta.programId,
+          amount: body.amount,
+          currency: body.currency,
+          isTest,
+        });
+      } catch (e) {
+        // Non-200 makes Flitt call again later; the orders table stops a
+        // second email once one has gone out.
+        console.error("[flitt] fulfilment failed:", body.order_id, e.message);
+        return new Response(null, { status: 500 });
+      }
+    } else {
+      console.error("[flitt] paid but RESEND_API_KEY / SUPABASE_SERVICE_ROLE_KEY missing — nothing emailed");
+    }
     console.log("[flitt] paid", JSON.stringify({
       order: body.order_id,
       payment: body.payment_id,
@@ -27,7 +48,7 @@ export async function POST(req) {
       plan: meta.planId,
       program: meta.programId,
       rectoken: body.rectoken || null,
-      test: body.additional_info?.includes('"is_test": true') ?? false,
+      test: isTest,
     }));
   } else {
     console.log("[flitt] order", body.order_id, "status", body.order_status);
